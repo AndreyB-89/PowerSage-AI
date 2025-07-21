@@ -6,7 +6,7 @@ import { Badge } from "./ui/badge";
 import { Alert, AlertDescription } from "./ui/alert";
 import { Upload, FileText, Camera, Zap, ArrowLeft, CheckCircle2, Loader2 } from "lucide-react";
 import { useNavigate } from 'react-router-dom';
-import { simulateFileUpload, simulateOCRProcessing } from '../mock';
+import { uploadFiles, analyzeData } from '../services/api';
 
 const BillUpload = () => {
   const navigate = useNavigate();
@@ -15,6 +15,7 @@ const BillUpload = () => {
   const [processing, setProcessing] = useState(false);
   const [progress, setProgress] = useState(0);
   const [step, setStep] = useState('upload'); // upload, processing, complete
+  const [sessionId] = useState('session_' + Math.random().toString(36).substr(2, 9));
 
   const handleDrag = useCallback((e) => {
     e.preventDefault();
@@ -45,24 +46,29 @@ const BillUpload = () => {
 
   const handleFiles = async (files) => {
     const fileArray = Array.from(files);
+    const validFiles = fileArray.filter(file => 
+      file.type.startsWith('image/') || file.type === 'application/pdf'
+    );
     
-    for (let file of fileArray) {
-      if (file.type.startsWith('image/') || file.type === 'application/pdf') {
-        try {
-          const result = await simulateFileUpload(file);
-          setUploadedFiles(prev => [...prev, { ...result, file, type: getFileType(file) }]);
-        } catch (error) {
-          console.error('Upload failed:', error);
-        }
-      }
+    if (validFiles.length === 0) {
+      alert('Please upload PDF, JPG, or PNG files only');
+      return;
     }
-  };
 
-  const getFileType = (file) => {
-    if (file.name.toLowerCase().includes('bill') || file.type === 'application/pdf') {
-      return 'bill';
-    } else {
-      return 'appliance';
+    try {
+      // Upload files to backend
+      const result = await uploadFiles(validFiles, sessionId);
+      
+      if (result.success) {
+        setUploadedFiles(prev => [...prev, ...result.files.map((file, index) => ({
+          ...file,
+          originalFile: validFiles[index],
+          type: file.fileType
+        }))]);
+      }
+    } catch (error) {
+      console.error('Upload failed:', error);
+      alert('Upload failed. Please try again.');
     }
   };
 
@@ -70,24 +76,49 @@ const BillUpload = () => {
     setProcessing(true);
     setStep('processing');
     
-    // Simulate processing steps
-    const steps = [
-      { progress: 20, message: "Uploading files..." },
-      { progress: 40, message: "Analyzing bill with OCR..." },
-      { progress: 60, message: "Processing appliance data..." },
-      { progress: 80, message: "Calculating savings potential..." },
-      { progress: 100, message: "Analysis complete!" }
-    ];
-
-    for (let stepData of steps) {
-      setProgress(stepData.progress);
+    try {
+      // Simulate progress steps
+      setProgress(20);
       await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      setProgress(40);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      // Analyze the data with realistic bill parameters
+      const billFile = uploadedFiles.find(f => f.type === 'bill');
+      const billAmount = 2847.50; // Default amount for demo
+      const consumption = 485; // Default consumption for demo
+      const period = "December 2024";
+      
+      setProgress(60);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const analysisResult = await analyzeData(sessionId, billAmount, consumption, period);
+      
+      setProgress(80);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      if (analysisResult.success) {
+        // Store analysis ID for dashboard
+        sessionStorage.setItem('currentSessionId', sessionId);
+        sessionStorage.setItem('analysisId', analysisResult.analysisId);
+        
+        setProgress(100);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        setStep('complete');
+        
+        // Navigate to dashboard after delay
+        setTimeout(() => {
+          navigate('/dashboard');
+        }, 2000);
+      }
+    } catch (error) {
+      console.error('Processing failed:', error);
+      alert('Processing failed. Please try again.');
+      setStep('upload');
+      setProcessing(false);
     }
-
-    setStep('complete');
-    setTimeout(() => {
-      navigate('/dashboard');
-    }, 2000);
   };
 
   const removeFile = (index) => {
@@ -217,7 +248,7 @@ const BillUpload = () => {
                         <div className="flex items-center space-x-2">
                           <Badge variant="outline" className="text-yellow-600">
                             <CheckCircle2 className="h-3 w-3 mr-1" />
-                            Ready
+                            {file.processed ? 'Ready' : 'Processing'}
                           </Badge>
                           <Button 
                             variant="ghost" 
@@ -242,12 +273,13 @@ const BillUpload = () => {
                   onClick={processFiles}
                   size="lg"
                   className="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 text-lg font-semibold"
+                  disabled={processing}
                 >
                   <Zap className="mr-2 h-5 w-5" />
                   Analyze My Energy Usage
                 </Button>
                 <p className="text-sm text-gray-500 mt-2">
-                  Analysis takes 30-60 seconds
+                  Analysis takes 30-60 seconds • Session ID: {sessionId}
                 </p>
               </div>
             )}
@@ -272,7 +304,7 @@ const BillUpload = () => {
                 <div className="grid grid-cols-3 gap-4 text-sm">
                   <div className={`p-3 rounded-lg ${progress >= 20 ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'}`}>
                     <FileText className="h-6 w-6 mx-auto mb-2" />
-                    <p>OCR Scanning</p>
+                    <p>File Upload</p>
                   </div>
                   <div className={`p-3 rounded-lg ${progress >= 60 ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'}`}>
                     <Zap className="h-6 w-6 mx-auto mb-2" />
@@ -301,7 +333,7 @@ const BillUpload = () => {
                 </p>
                 <Alert className="mb-6">
                   <AlertDescription className="text-left">
-                    <strong>Preview:</strong> You could save up to 854 UAH per month (30% reduction) 
+                    <strong>Preview:</strong> You could save up to 30% on your monthly electricity bill 
                     by optimizing your tariff plan and peak usage times.
                   </AlertDescription>
                 </Alert>
