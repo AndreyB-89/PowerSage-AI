@@ -19,7 +19,7 @@ const FinancingSection = () => {
         </div>
 
         {/* Financing Highlight */}
-        <div className="bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 mb-12 text-white text-center">
+        <div className="bg-gradient-to-r from-yellow-600 to-blue-600 rounded-2xl p-8 mb-12 text-white text-center">
           <h3 className="text-2xl font-bold mb-4">Special Launch Offers</h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="flex items-center justify-center space-x-2">
@@ -39,7 +39,7 @@ const FinancingSection = () => {
             <Card key={index} className="relative overflow-hidden hover:shadow-lg transition-shadow duration-200">
               {option.interestRate === 0 && (
                 <div className="absolute top-4 right-4">
-                  <Badge className="bg-green-600 text-white">
+                  <Badge className="bg-yellow-600 text-white">
                     Most Popular
                   </Badge>
                 </div>
@@ -93,7 +93,7 @@ const FinancingSection = () => {
                   </p>
                   <Button 
                     className={`w-full ${option.interestRate === 0 
-                      ? 'bg-green-600 hover:bg-green-700' 
+                      ? 'bg-yellow-600 hover:bg-yellow-700' 
                       : 'bg-blue-600 hover:bg-blue-700'
                     }`}
                     onClick={() => console.log(`Selected: ${option.provider}`)}
@@ -113,21 +113,21 @@ const FinancingSection = () => {
           </h3>
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div>
-              <CheckCircle2 className="h-8 w-8 text-green-600 mx-auto mb-3" />
+              <CheckCircle2 className="h-8 w-8 text-yellow-600 mx-auto mb-3" />
               <h4 className="font-semibold text-gray-900 mb-2">Immediate Savings</h4>
               <p className="text-sm text-gray-600">
                 Start saving money from day one, even before you finish paying
               </p>
             </div>
             <div>
-              <CheckCircle2 className="h-8 w-8 text-green-600 mx-auto mb-3" />
+              <CheckCircle2 className="h-8 w-8 text-yellow-600 mx-auto mb-3" />
               <h4 className="font-semibold text-gray-900 mb-2">Preserve Cash Flow</h4>
               <p className="text-sm text-gray-600">
                 Keep your savings intact while upgrading your energy efficiency
               </p>
             </div>
             <div>
-              <CheckCircle2 className="h-8 w-8 text-green-600 mx-auto mb-3" />
+              <CheckCircle2 className="h-8 w-8 text-yellow-600 mx-auto mb-3" />
               <h4 className="font-semibold text-gray-900 mb-2">Build Credit</h4>
               <p className="text-sm text-gray-600">
                 Improve your credit rating with regular green loan payments

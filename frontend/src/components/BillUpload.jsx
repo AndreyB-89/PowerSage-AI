@@ -95,7 +95,7 @@ const BillUpload = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -103,13 +103,13 @@ const BillUpload = () => {
             <Button 
               variant="ghost" 
               onClick={() => navigate('/')}
-              className="text-gray-600 hover:text-green-600"
+              className="text-gray-600 hover:text-yellow-600"
             >
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Home
             </Button>
             <div className="flex items-center space-x-2">
-              <Zap className="h-6 w-6 text-green-600" />
+              <Zap className="h-6 w-6 text-yellow-600" />
               <span className="text-xl font-bold text-gray-900">EnergyAgent</span>
             </div>
           </div>
@@ -140,8 +140,8 @@ const BillUpload = () => {
                 <div
                   className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
                     dragActive 
-                      ? 'border-green-500 bg-green-50' 
-                      : 'border-gray-300 hover:border-green-400'
+                      ? 'border-yellow-500 bg-yellow-50' 
+                      : 'border-gray-300 hover:border-yellow-400'
                   }`}
                   onDragEnter={handleDrag}
                   onDragLeave={handleDrag}
@@ -164,7 +164,7 @@ const BillUpload = () => {
                     id="file-upload"
                   />
                   <label htmlFor="file-upload">
-                    <Button className="bg-green-600 hover:bg-green-700">
+                    <Button className="bg-yellow-600 hover:bg-yellow-700">
                       <FileText className="mr-2 h-4 w-4" />
                       Browse Files
                     </Button>
@@ -180,8 +180,8 @@ const BillUpload = () => {
                       <p className="text-sm text-gray-600">Your latest Yasno bill (PDF or photo)</p>
                     </div>
                   </div>
-                  <div className="flex items-center space-x-3 p-4 bg-green-50 rounded-lg">
-                    <Camera className="h-8 w-8 text-green-600" />
+                  <div className="flex items-center space-x-3 p-4 bg-yellow-50 rounded-lg">
+                    <Camera className="h-8 w-8 text-yellow-600" />
                     <div>
                       <h4 className="font-medium text-gray-900">Appliance Labels</h4>
                       <p className="text-sm text-gray-600">Energy efficiency labels (optional)</p>
@@ -205,7 +205,7 @@ const BillUpload = () => {
                           {file.type === 'bill' ? (
                             <FileText className="h-6 w-6 text-blue-600" />
                           ) : (
-                            <Camera className="h-6 w-6 text-green-600" />
+                            <Camera className="h-6 w-6 text-yellow-600" />
                           )}
                           <div>
                             <p className="font-medium text-gray-900">{file.fileName}</p>
@@ -215,7 +215,7 @@ const BillUpload = () => {
                           </div>
                         </div>
                         <div className="flex items-center space-x-2">
-                          <Badge variant="outline" className="text-green-600">
+                          <Badge variant="outline" className="text-yellow-600">
                             <CheckCircle2 className="h-3 w-3 mr-1" />
                             Ready
                           </Badge>
@@ -241,7 +241,7 @@ const BillUpload = () => {
                 <Button 
                   onClick={processFiles}
                   size="lg"
-                  className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold"
+                  className="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 text-lg font-semibold"
                 >
                   <Zap className="mr-2 h-5 w-5" />
                   Analyze My Energy Usage
@@ -259,7 +259,7 @@ const BillUpload = () => {
             <Card className="max-w-2xl mx-auto">
               <CardHeader>
                 <CardTitle className="flex items-center justify-center space-x-2">
-                  <Loader2 className="h-6 w-6 animate-spin text-green-600" />
+                  <Loader2 className="h-6 w-6 animate-spin text-yellow-600" />
                   <span>Analyzing Your Energy Usage</span>
                 </CardTitle>
                 <CardDescription>
@@ -270,15 +270,15 @@ const BillUpload = () => {
                 <Progress value={progress} className="w-full" />
                 
                 <div className="grid grid-cols-3 gap-4 text-sm">
-                  <div className={`p-3 rounded-lg ${progress >= 20 ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                  <div className={`p-3 rounded-lg ${progress >= 20 ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'}`}>
                     <FileText className="h-6 w-6 mx-auto mb-2" />
                     <p>OCR Scanning</p>
                   </div>
-                  <div className={`p-3 rounded-lg ${progress >= 60 ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                  <div className={`p-3 rounded-lg ${progress >= 60 ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'}`}>
                     <Zap className="h-6 w-6 mx-auto mb-2" />
                     <p>AI Analysis</p>
                   </div>
-                  <div className={`p-3 rounded-lg ${progress >= 100 ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'}`}>
+                  <div className={`p-3 rounded-lg ${progress >= 100 ? 'bg-yellow-100 text-yellow-800' : 'bg-gray-100 text-gray-600'}`}>
                     <CheckCircle2 className="h-6 w-6 mx-auto mb-2" />
                     <p>Savings Report</p>
                   </div>
@@ -292,7 +292,7 @@ const BillUpload = () => {
           <div className="text-center">
             <Card className="max-w-2xl mx-auto">
               <CardContent className="p-8">
-                <CheckCircle2 className="h-16 w-16 text-green-600 mx-auto mb-6" />
+                <CheckCircle2 className="h-16 w-16 text-yellow-600 mx-auto mb-6" />
                 <h2 className="text-2xl font-bold text-gray-900 mb-4">
                   Analysis Complete!
                 </h2>

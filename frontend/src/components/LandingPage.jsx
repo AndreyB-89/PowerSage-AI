@@ -26,17 +26,17 @@ const LandingPage = () => {
 
   const features = [
     {
-      icon: <FileText className="h-8 w-8 text-green-600" />,
+      icon: <FileText className="h-8 w-8 text-yellow-600" />,
       title: "OCR-powered bill analysis in seconds",
       description: "Upload your Yasno bill and get instant detailed analysis"
     },
     {
-      icon: <TrendingUp className="h-8 w-8 text-green-600" />,
+      icon: <TrendingUp className="h-8 w-8 text-yellow-600" />,
       title: "AI identifies best tariff plan and cheapest peak/off-peak strategy",
       description: "Smart recommendations based on your usage patterns"
     },
     {
-      icon: <Calculator className="h-8 w-8 text-green-600" />,
+      icon: <Calculator className="h-8 w-8 text-yellow-600" />,
       title: "See exactly how much you'll save with new appliances or solar+BESS",
       description: "Precise calculations with financing options included"
     }
@@ -62,20 +62,20 @@ const LandingPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-yellow-50 to-white">
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
             <div className="flex items-center space-x-2">
-              <Zap className="h-8 w-8 text-green-600" />
+              <Zap className="h-8 w-8 text-yellow-600" />
               <span className="text-2xl font-bold text-gray-900">EnergyAgent</span>
             </div>
             <nav className="hidden md:flex space-x-8">
-              <a href="#how-it-works" className="text-gray-600 hover:text-green-600 transition-colors">How It Works</a>
-              <a href="#savings" className="text-gray-600 hover:text-green-600 transition-colors">Savings Calculator</a>
-              <a href="#financing" className="text-gray-600 hover:text-green-600 transition-colors">Financing</a>
-              <a href="#partners" className="text-gray-600 hover:text-green-600 transition-colors">Partners</a>
+              <a href="#how-it-works" className="text-gray-600 hover:text-yellow-600 transition-colors">How It Works</a>
+              <a href="#savings" className="text-gray-600 hover:text-yellow-600 transition-colors">Savings Calculator</a>
+              <a href="#financing" className="text-gray-600 hover:text-yellow-600 transition-colors">Financing</a>
+              <a href="#partners" className="text-gray-600 hover:text-yellow-600 transition-colors">Partners</a>
             </nav>
           </div>
         </div>
@@ -84,13 +84,13 @@ const LandingPage = () => {
       {/* Hero Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
-          <Badge className="mb-6 px-4 py-2 bg-green-100 text-green-800 border-green-200">
+          <Badge className="mb-6 px-4 py-2 bg-yellow-100 text-yellow-800 border-yellow-200">
             ⚡ Now Supporting New Multi-Zone Tariffs
           </Badge>
           
           <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6">
             Cut Your Next Electricity Bill by Up to{' '}
-            <span className="text-green-600">30%</span>{' '}
+            <span className="text-yellow-600">30%</span>{' '}
             with AI Insights
           </h1>
           
@@ -102,7 +102,7 @@ const LandingPage = () => {
             <Button 
               onClick={handleGetStarted}
               size="lg" 
-              className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
+              className="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-200 transform hover:scale-105"
             >
               See My Savings
               <TrendingUp className="ml-2 h-5 w-5" />
@@ -113,10 +113,10 @@ const LandingPage = () => {
           </div>
 
           {/* Hero Image Placeholder */}
-          <div className="mt-12 bg-gradient-to-r from-green-100 to-blue-100 rounded-2xl p-8 shadow-lg">
+          <div className="mt-12 bg-gradient-to-r from-yellow-100 to-blue-100 rounded-2xl p-8 shadow-lg">
             <div className="flex items-center justify-center space-x-8">
               <div className="text-center">
-                <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-4 mx-auto">
+                <div className="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center mb-4 mx-auto">
                   <FileText className="h-8 w-8 text-white" />
                 </div>
                 <p className="text-sm font-medium text-gray-700">Upload Bill</p>
@@ -149,7 +149,7 @@ const LandingPage = () => {
           
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="p-6 hover:shadow-lg transition-shadow duration-200 border-l-4 border-l-green-500">
+              <Card key={index} className="p-6 hover:shadow-lg transition-shadow duration-200 border-l-4 border-l-yellow-500">
                 <CardHeader className="pb-4">
                   <div className="flex items-center space-x-3 mb-4">
                     {feature.icon}
@@ -171,7 +171,7 @@ const LandingPage = () => {
       </section>
 
       {/* Upload Prompt Section */}
-      <section className="py-16 bg-green-50">
+      <section className="py-16 bg-yellow-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-8">
             Ready to Start Saving?
@@ -182,7 +182,7 @@ const LandingPage = () => {
           <Button 
             onClick={handleGetStarted}
             size="lg" 
-            className="bg-green-600 hover:bg-green-700 text-white px-8 py-4 text-lg font-semibold rounded-lg"
+            className="bg-yellow-600 hover:bg-yellow-700 text-white px-8 py-4 text-lg font-semibold rounded-lg"
           >
             <Upload className="mr-2 h-5 w-5" />
             Upload Your Bill Now
@@ -251,11 +251,11 @@ const LandingPage = () => {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center items-center gap-8 text-center">
             <div className="flex items-center space-x-2">
-              <Shield className="h-5 w-5 text-green-600" />
+              <Shield className="h-5 w-5 text-yellow-600" />
               <span className="text-sm text-gray-600">SSL Secured</span>
             </div>
             <div className="flex items-center space-x-2">
-              <CheckCircle2 className="h-5 w-5 text-green-600" />
+              <CheckCircle2 className="h-5 w-5 text-yellow-600" />
               <span className="text-sm text-gray-600">GDPR Compliant</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -272,7 +272,7 @@ const LandingPage = () => {
           <div className="grid md:grid-cols-4 gap-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <Zap className="h-6 w-6 text-green-400" />
+                <Zap className="h-6 w-6 text-yellow-400" />
                 <span className="text-xl font-bold">EnergyAgent</span>
               </div>
               <p className="text-gray-400 text-sm">
